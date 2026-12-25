@@ -9,6 +9,7 @@ Der Zwischenablage-Verlauf in der Notch deines Macs: kopieren wie gewohnt, wiede
 - **Automatisch sperren** nach 15 Minuten, 1, 4 oder 8 Stunden; neu Kopiertes wird auch gesperrt gesichert
 - **Vertrauliches** wie API-Schlüssel, IBANs und Kreditkarten wird gekürzt angezeigt und nach 24 Stunden gelöscht
 - **Übersicht**: Lange Texte bekommen mit Apple Intelligence einen kurzen Titel, Text in Bildern wird durchsuchbar, beides direkt auf dem Mac und abschaltbar
+- **Zauberstab** für Texte: Übersetzen (Deutsch/Englisch), Verbessern mit Apple Intelligence, Anonymisieren (Light-Version)
 - **Lokal**: keine Cloud, kein Konto
 
 Voraussetzungen: macOS 26 oder neuer, Mac mit Apple-Chip

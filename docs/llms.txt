@@ -1,13 +1,15 @@
 # NotchAblage
 
-> NotchAblage merkt sich Texte, Links, Bilder und Dateien, die du kopierst. Verschlüsselt auf deinem Mac, Freigabe mit YubiKey oder Touch ID. Kostenlos.
+> NotchAblage merkt sich, was du auf dem Mac kopierst, und übersetzt, verbessert oder anonymisiert Texte. Verschlüsselt, nur auf deinem Gerät. Kostenlos.
 
-- Kostenlose Mac-App von Robert Meyer, Version 1.4.1
+- Kostenlose Mac-App von Robert Meyer, Version 1.5.1
 - Voraussetzung: macOS 26 oder neuer, Mac mit Apple-Chip
 - Öffnen: Maus an die Notch oder frei wählbares Tastenkürzel
 - Speichert Texte, Links, Bilder und Verweise auf Dateien, verschlüsselt mit AES-256
 - Freigabe mit FIDO2-Sicherheitsschlüssel (hmac-secret) oder Touch ID
 - Texterkennung in Bildern und Titel mit Apple Intelligence laufen auf dem Mac und sind abschaltbar
+- Übersetzt Texte zwischen Deutsch und Englisch, verbessert sie mit Apple Intelligence und anonymisiert sie (Light-Version), alles auf dem Mac
+- Läuft in der Menüleiste, ohne Symbol im Dock
 - Die App baut selbst keine Internetverbindung auf
 
 ## Fragen
@@ -17,6 +19,9 @@
 - **Geht das auch ohne Notch?** Ja. Auf Macs und Bildschirmen ohne Notch klappt der Verlauf oben in der Mitte auf.
 - **Wie viel merkt sich die App?** Die letzten 500 Einträge, auf Wunsch bis zu 1.500. Favoriten bleiben zusätzlich, bis du sie löschst.
 - **Speichert sie auch Passwörter?** Was ein Passwortmanager als vertraulich markiert, nicht. Ein von Hand kopiertes Passwort erkennt die App nicht. Du kannst es selbst als vertraulich markieren, dann wird es nach 24 Stunden gelöscht.
+- **Wo finde ich die App nach dem Start?** In der Menüleiste oben rechts, am Klemmbrett. Im Dock erscheint sie nicht. Den Verlauf öffnest du über die Notch oder dein Tastenkürzel.
+- **Gehen meine Texte beim Übersetzen und Verbessern ins Internet?** Nein. Das Übersetzen und Apple Intelligence laufen auf deinem Mac. Für das Verbessern muss Apple Intelligence eingeschaltet sein. Fürs Übersetzen lädt macOS bei Bedarf einmal das Sprachpaket.
+- **Wie gründlich ist das Anonymisieren?** Es ist eine Light-Version. Prüf das Ergebnis, bevor du es weitergibst, denn es kann etwas übersehen werden. Für den professionellen Einsatz gibt es den KI-Anonymisierer.
 
 ## Links
 

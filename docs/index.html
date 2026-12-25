@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotchAblage: Zwischenablage-Verlauf für den Mac, kostenlos</title>
+<meta name="description" content="NotchAblage merkt sich Texte, Links, Bilder und Dateien, die du kopierst. Verschlüsselt auf deinem Mac, Freigabe mit YubiKey oder Touch ID. Kostenlos.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://notchablage.de/">
+<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="author" content="Robert Meyer">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="NotchAblage">
+<meta property="og:title" content="Alles Kopierte. Eine Notch entfernt.">
+<meta property="og:description" content="NotchAblage merkt sich Texte, Links, Bilder und Dateien, die du kopierst. Verschlüsselt auf deinem Mac, Freigabe mit YubiKey oder Touch ID. Kostenlos.">
+<meta property="og:url" content="https://notchablage.de/">
+<meta property="og:image" content="https://notchablage.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Geöffnete Notch mit Zwischenablage-Verlauf, darunter: Alles Kopierte. Eine Notch entfernt.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notchablage.de/#website", "url": "https://notchablage.de/", "name": "NotchAblage", "inLanguage": "de", "publisher": {"@id": "https://notchablage.de/#robert-meyer"}}, {"@type": "Person", "@id": "https://notchablage.de/#robert-meyer", "name": "Robert Meyer", "url": "https://ki13prozent.de/"}, {"@type": "SoftwareApplication", "@id": "https://notchablage.de/#app", "name": "NotchAblage", "url": "https://notchablage.de/", "description": "NotchAblage merkt sich Texte, Links, Bilder und Dateien, die du kopierst. Verschlüsselt auf deinem Mac, Freigabe mit YubiKey oder Touch ID. Kostenlos.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 26 oder neuer, Apple-Chip", "softwareVersion": "1.4.1", "fileSize": "5 MB", "inLanguage": "de", "image": "https://notchablage.de/vorschau.png", "downloadUrl": "https://github.com/rmdroid/notchablage/releases/latest/download/NotchAblage.dmg", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@id": "https://notchablage.de/#robert-meyer"}}, {"@type": "FAQPage", "@id": "https://notchablage.de/#fragen", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Brauche ich einen YubiKey?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Du kannst auch Touch ID nehmen. Es funktionieren Sicherheitsschlüssel mit FIDO2 und der Funktion hmac-secret, etwa der Security Key oder YubiKey 5."}}, {"@type": "Question", "name": "Was passiert, wenn ich den Schlüssel verliere?", "acceptedAnswer": {"@type": "Answer", "text": "Beim Einrichten bekommst du einen Wiederherstellungscode, der den Verlauf öffnet. Bewahr ihn getrennt vom Mac auf: Ohne Schlüssel und ohne Code kommt niemand mehr an den Verlauf."}}, {"@type": "Question", "name": "Geht das auch ohne Notch?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Auf Macs und Bildschirmen ohne Notch klappt der Verlauf oben in der Mitte auf."}}, {"@type": "Question", "name": "Wie viel merkt sich die App?", "acceptedAnswer": {"@type": "Answer", "text": "Die letzten 500 Einträge, auf Wunsch bis zu 1.500. Favoriten bleiben zusätzlich, bis du sie löschst."}}, {"@type": "Question", "name": "Speichert sie auch Passwörter?", "acceptedAnswer": {"@type": "Answer", "text": "Was ein Passwortmanager als vertraulich markiert, nicht. Ein von Hand kopiertes Passwort erkennt die App nicht. Du kannst es selbst als vertraulich markieren, dann wird es nach 24 Stunden gelöscht."}}]}]}</script>
+<style>
+:root{--himmel1:#f1c594;--himmel2:#f9e6ca;--tinte:#0f262d;--t1:#77a5a3;--t2:#4a8386;--t3:#2a676d;--t4:#1b4a52;--t5:#113139;--t6:#081a20;--gold:#eebb58;--rot:#e24a42}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--t6)}
+body{font:18px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;color:#fff;background:linear-gradient(var(--himmel1),var(--himmel2) 900px);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2{font-weight:700;letter-spacing:-.028em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(34px,4.8vw,58px)}
+p{text-wrap:pretty}
+.innen{width:min(1080px,100% - 48px);margin:0 auto}
+[hidden]{display:none!important}
+.weg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.notch{position:fixed;z-index:20;top:0;left:50%;width:250px;height:40px;transform:translateX(-50%);background:linear-gradient(#000 40%,#121212);border-radius:0 0 18px 18px;transition:width .5s cubic-bezier(.3,1.25,.5,1),height .5s cubic-bezier(.3,1.25,.5,1),border-radius .4s,box-shadow .4s}
+.notch::before,.notch::after{content:"";position:absolute;top:0;width:18px;height:18px;background:radial-gradient(circle at 0 100%,transparent 17.5px,#000 18px)}
+.notch::before{right:100%}
+.notch::after{left:100%;transform:scaleX(-1)}
+.notch.offen{width:min(580px,100vw - 52px);height:320px;border-radius:0 0 38px 38px;box-shadow:0 22px 50px rgba(15,38,45,.42),inset 0 -1px 0 rgba(255,255,255,.16)}
+.zu{position:absolute;inset:0;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:600;border-radius:0 0 18px 18px;transition:opacity .2s}
+.punkt{width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.offen .zu{opacity:0;pointer-events:none;visibility:hidden}
+.auf{position:absolute;inset:0;padding:22px 18px 0;opacity:0;visibility:hidden;transition:opacity .15s;overflow:hidden}
+.offen .auf{opacity:1;visibility:visible;transition:opacity .3s .18s}
+.suche{display:flex;align-items:center;gap:10px;height:42px;padding:0 15px;border-radius:21px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.suche:focus-within{box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+.suche svg{flex:none;opacity:.6}
+.suche input{flex:1;min-width:0;font:inherit;font-size:16px;color:#fff;background:none;border:0;outline:0}
+.suche input::placeholder{color:#a2a2a2}
+.chips{display:flex;gap:8px;height:32px;margin:11px 0 8px;overflow:hidden}
+.chip{display:flex;align-items:center;gap:7px;flex:none;height:32px;padding:0 13px;font-size:14px;font-weight:500;border-radius:16px;background:rgba(255,255,255,.15);white-space:nowrap}
+.chip svg{color:var(--gold)}
+.leerchip{font-size:14px;color:#a2a2a2;line-height:32px;padding-left:8px}
+.zeilen{list-style:none;padding:0}
+.zeile{display:flex;align-items:center;height:43px;border-radius:14px}
+.zeile:hover,.zeile:focus-within{background:rgba(255,255,255,.1)}
+.zeile.erste{background:rgba(255,255,255,.15)}
+.stern{flex:none;width:42px;height:43px;display:grid;place-items:center;color:#8c8c8c}
+.stern[aria-pressed=true]{color:var(--gold)}
+.stern[aria-pressed=true] path{fill:currentColor}
+.wahl{flex:1;min-width:0;height:43px;display:flex;align-items:center;gap:10px;text-align:left;font-size:15.5px;padding:0 14px 0 0}
+.wahl b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wahl small{flex:1;min-width:0;font-size:13px;color:#9c9c9c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wahl time{font-size:13px;color:#a2a2a2}
+.nichts{padding:26px;text-align:center;color:#a2a2a2;font-size:15px}
+
+.held{color:var(--tinte);text-align:center;padding:390px 0 90px}
+.held h1{font-size:clamp(42px,7.6vw,92px)}
+.held p{max-width:35em;margin:24px auto 32px;font-size:clamp(18px,2vw,21px)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:28px;background:var(--tinte);color:#fff;font-size:19px;font-weight:600;text-decoration:none;transition:transform .15s,background .15s}
+.knopf:hover{background:#000}
+.knopf:active{transform:scale(.97)}
+.knopf.hell{background:#fff;color:var(--tinte)}
+.knopf.hell:hover{background:var(--himmel2)}
+.klein{display:block;margin-top:14px;font-size:15px}
+
+.welle{display:block;width:100%;height:clamp(110px,17vw,250px);margin-bottom:-1px}
+section{position:relative}
+.s3{background:var(--t3)}.s4{background:var(--t4)}.s5{background:var(--t5)}.s6{background:var(--t6)}
+.tasten{padding:30px 0 60px;text-align:center}
+.tasten p{max-width:33em;margin:20px auto 0;font-size:20px;color:#e4efee}
+.kappen{display:flex;justify-content:center;gap:16px;margin-top:46px}
+.kappe{width:clamp(84px,12vw,124px);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:26px;background:linear-gradient(#454545,#272727);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 0 #0d0d0d,0 24px 34px rgba(5,25,30,.4);font-size:clamp(30px,4.4vw,46px);font-weight:500;line-height:1;transition:transform .09s,box-shadow .09s}
+.kappe small{font-size:14px;color:#c4c4c4;font-weight:500}
+.kappe.unten{transform:translateY(7px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #0d0d0d,0 6px 12px rgba(5,25,30,.4)}
+.tasten .probe{margin-top:44px;min-height:1.6em;font-size:16px;color:#dcebea}
+
+.finden{padding:30px 0 50px}
+.paar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,84px);align-items:center;padding:52px 0}
+.paar p{margin-top:18px;color:#d5e3e3}
+.paar .hinweis{font-size:15.5px;color:#b3cbcc}
+.schau{background:#000;border-radius:28px;padding:20px;box-shadow:0 24px 50px rgba(4,20,25,.38)}
+.papier{width:min(300px,86%);margin:8px auto 22px;padding:22px 24px;border-radius:5px;background:#fbf8f2;color:#23343a;font-size:15px;line-height:1.5;transform:rotate(-2.2deg)}
+.papier strong{display:block;font-size:19px}
+.papier mark{background:rgba(238,187,88,.55);color:inherit;border-radius:3px;padding:0 3px;margin:0 -3px}
+.schau .suche{font-size:16px}
+.vor{padding:12px 14px;color:#9c9c9c;font-size:15px;line-height:1.5}
+.nach{display:flex;align-items:center;gap:12px;margin-top:8px;padding:0 16px;height:52px;border-radius:15px;background:rgba(255,255,255,.15);font-size:16px;white-space:nowrap;overflow:hidden}
+.nach small{color:#9c9c9c;overflow:hidden;text-overflow:ellipsis}
+.dateien{list-style:none;padding:0}
+.dateien li{display:flex;align-items:center;gap:14px;height:58px;padding:0 12px;font-size:16px;white-space:nowrap}
+.dateien small{color:#9c9c9c;overflow:hidden;text-overflow:ellipsis}
+.dateien svg{flex:none}
+
+.schutz{padding:20px 0 40px}
+.schutz .paar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.schutz h2{font-size:clamp(38px,5.6vw,68px)}
+.schutz .paar p{font-size:20px}
+.key{display:block;width:min(400px,100%);margin:0 auto;border-radius:30px}
+.key .ring{transform-origin:165px 105px;opacity:0}
+.key:hover .kontakt{filter:brightness(1.1)}
+.key.an .ring{animation:ring .8s ease-out}
+@keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.lage{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:20px;font-size:17px;font-weight:600}
+.lage span{color:#b3cbcc;font-weight:400}
+.angaben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(32px,6vw,84px);margin-top:36px}
+.angaben dt{font-weight:650;font-size:19px}
+.angaben dd{margin:5px 0 0;color:#c3d5d6;font-size:17px}
+
+.fragen{padding:20px 0 90px}
+.fragen .innen{max-width:760px}
+details{border-bottom:1px solid rgba(255,255,255,.16)}
+summary{display:flex;justify-content:space-between;gap:20px;padding:21px 0;font-size:19px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;margin:7px 5px 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{padding:0 40px 24px 0;color:#c3d5d6}
+.fragen h2{margin-bottom:26px}
+.ende{text-align:center;padding:10px 0 80px}
+.ende img{width:148px;height:148px;margin-bottom:16px}
+.ende h2{margin-bottom:28px}
+.ende .klein{color:#b3cbcc}
+.kontakt-teil{padding:0 0 100px;scroll-margin-top:80px}
+.kontakt-teil .innen{max-width:760px}
+.kontakt-teil h2+p{margin:14px 0 30px;color:#c3d5d6}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+fieldset{grid-column:1/-1;border:0;padding:0;display:flex;gap:4px;padding:4px;border-radius:27px;background:rgba(255,255,255,.1)}
+fieldset label{flex:1;position:relative;text-align:center;font-weight:600;cursor:pointer}
+fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+fieldset span{display:block;line-height:44px;border-radius:22px}
+fieldset input:checked+span{background:#fff;color:var(--tinte)}
+fieldset input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.feld{display:grid;gap:7px;align-content:start}
+.feld.breit{grid-column:1/-1}
+.feld label{font-size:16px;font-weight:600}
+.feld label small{font-weight:400;font-size:15px;color:#b3cbcc}
+.feld input,.feld textarea{width:100%;font:inherit;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.34);border-radius:14px;padding:12px 15px}
+.feld textarea{min-height:140px;resize:vertical}
+.feld [aria-invalid=true]{border-color:#ff9d8f}
+.abschluss{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.abschluss p{flex:1;min-width:240px;font-size:15.5px;color:#b3cbcc}
+.knopf[disabled]{opacity:.55;cursor:default}
+.meldung{grid-column:1/-1;min-height:1.6em;font-weight:600}
+.meldung.schlecht{color:#ffb0a4}
+.textlink{padding:0;text-decoration:underline;text-underline-offset:3px}
+dialog{width:min(720px,100vw - 28px);height:min(760px,100dvh - 60px);margin:auto;padding:0;border:0;border-radius:28px;background:var(--t5);color:#fff;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(4,14,18,.72)}
+dialog[open]{display:flex;flex-direction:column}
+.kopfzeile{display:flex;justify-content:flex-end;padding:12px 12px 0}
+.schliessen{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.12)}
+.schliessen:hover{background:rgba(255,255,255,.22)}
+dialog iframe{flex:1;width:100%;border:0}
+.apps{padding:0 0 40px}
+.apps h2{font-size:20px;letter-spacing:-.01em;color:#fff}
+.apps ul{list-style:none;padding:0;margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:22px 26px}
+.apps a{display:block;text-decoration:none;color:#fff;font-weight:600;font-size:17px}
+.apps a:hover{text-decoration:underline;text-underline-offset:3px}
+.apps span{display:block;font-size:15px;line-height:1.45;margin-top:3px}
+footer .apps.innen,footer .innen.apps{display:block}
+footer .unten{padding-top:26px;border-top:1px solid rgba(255,255,255,.12)}
+footer{padding:44px 0 46px;border-top:1px solid rgba(255,255,255,.12);font-size:15.5px;color:#b3cbcc}
+footer .innen{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:14px 24px}
+
+@media (max-width:760px){
+body{font-size:17px}
+.notch.offen{height:316px}
+.auf{padding:20px 12px 0}
+.wahl small{display:none}.wahl b{flex:1}
+.held{padding-top:364px}
+.paar,.schutz .paar{grid-template-columns:minmax(0,1fr);padding:38px 0}
+.angaben{grid-template-columns:minmax(0,1fr)}
+.kappe{border-radius:22px}
+form{grid-template-columns:minmax(0,1fr)}
+details p{padding-right:0}
+.lage{flex-wrap:wrap;gap:4px 10px}
+.lage span{flex-basis:100%;text-align:center}
+.nach{display:block;line-height:52px;text-overflow:ellipsis}
+}
+@media (hover:none){.nurtasten{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="notch" id="notch">
+  <button class="zu" id="zu" type="button" aria-expanded="false" aria-controls="auf"><span class="punkt" aria-hidden="true"></span><span id="zutext" aria-live="polite">NotchAblage</span></button>
+  <div class="auf" id="auf">
+    <label class="suche"><svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5.2"/><path d="m11 11 4.4 4.4"/></svg><span class="weg">Beispielverlauf durchsuchen</span><input id="suche" type="text" placeholder="Suchen" autocomplete="off" spellcheck="false"></label>
+    <div class="chips" id="chips"></div>
+    <ul class="zeilen" id="zeilen"></ul>
+  </div>
+</div>
+
+<main>
+<section class="held">
+  <div class="innen">
+    <h1>Alles Kopierte.<br>Eine Notch entfernt.</h1>
+    <p>NotchAblage merkt sich, was du auf dem Mac kopierst. Ein Klick, und es liegt wieder in der Zwischenablage. Verschlüsselt und nur auf deinem Gerät.</p>
+    <a class="knopf" href="https://github.com/rmdroid/notchablage/releases/latest/download/NotchAblage.dmg">Kostenlos laden</a>
+    <span class="klein">Ab macOS 26, für Macs mit Apple-Chip</span>
+  </div>
+</section>
+
+<svg class="welle" viewBox="0 0 1440 250" preserveAspectRatio="none" aria-hidden="true"><path fill="#77a5a3" d="M0 72C420-52 860 128 1440 28V250H0Z"/><path fill="#4a8386" d="M0 142C460 8 900 196 1440 92V250H0Z"/><path fill="#2a676d" d="M0 214C360 108 860 268 1440 166V250H0Z"/></svg>
+
+<section class="s3 tasten">
+  <div class="innen">
+    <h2>Klicken, einfügen, fertig</h2>
+    <p>Fahr mit der Maus an die Notch oder drück dein Tastenkürzel. Such den Eintrag, klick ihn an und füg ihn mit ⌘V ein. Mit einem Stern bleibt er ganz oben.</p>
+    <div class="kappen" aria-label="Tastenkürzel Control, Option, V">
+      <div class="kappe" data-taste="Control"><span>⌃</span><small>control</small></div>
+      <div class="kappe" data-taste="Alt"><span>⌥</span><small>option</small></div>
+      <div class="kappe" data-taste="KeyV"><span>V</span></div>
+    </div>
+    <p class="probe nurtasten">Probier es: Das Kürzel öffnet auch die Notch auf dieser Seite. In der App wählst du dein eigenes.</p>
+  </div>
+</section>
+
+<svg class="welle" viewBox="0 0 1440 250" preserveAspectRatio="none" aria-hidden="true" style="background:var(--t3)"><path fill="#235960" d="M0 96C380 214 900-34 1440 104V250H0Z"/><path fill="#1b4a52" d="M0 186C420 262 940 66 1440 190V250H0Z"/></svg>
+
+<section class="s4 finden">
+  <div class="innen">
+    <div class="paar">
+      <div>
+        <h2>Findet auch Text in Bildern</h2>
+        <p>Du hast einen Lieferschein als Bildschirmfoto kopiert? Tipp ein Wort daraus ein, und das Bild ist wieder da.</p>
+      </div>
+      <div class="schau">
+        <div class="papier"><strong><mark>Lieferschein</mark> 42</strong>Beispiel GmbH<br>3 Kartons Papier<br>Abgegeben am Empfang</div>
+        <div class="suche"><svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5.2"/><path d="m11 11 4.4 4.4"/></svg>lieferschein</div>
+      </div>
+    </div>
+    <div class="paar">
+      <div>
+        <h2>Lange Texte bekommen einen Titel</h2>
+        <p>Apple Intelligence fasst auf deinem Mac zusammen, worum es geht. Der Originaltext steht immer daneben, und kopiert wird nur er.</p>
+        <p class="hinweis">Abschaltbar. Titel können auch einmal danebenliegen.</p>
+      </div>
+      <div class="schau">
+        <p class="vor">Sehr geehrte Frau Muster, hiermit erhalten Sie die Rechnung 2026-118 der Beispiel GmbH über 1.240,50 €, zahlbar bis zum 15.01.2027.</p>
+        <div class="nach">Rechnung 2026-118 Beispiel GmbH <small>Sehr geehrte Frau Muster, hiermit</small></div>
+      </div>
+    </div>
+    <div class="paar">
+      <div>
+        <h2>Dateien bleiben Dateien</h2>
+        <p>PDFs, Ordner oder mehrere Dateien auf einmal: Du fügst sie im Finder oder in einer Mail wieder als echte Dateien ein.</p>
+        <p class="hinweis">NotchAblage merkt sich den Ort und legt keine Kopie an.</p>
+      </div>
+      <div class="schau">
+        <ul class="dateien">
+          <li><svg width="28" height="34" viewBox="0 0 28 34" aria-hidden="true"><path fill="#fbf8f2" d="M3 0h15l10 10v21a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z"/><path fill="#cfc8ba" d="m18 0 10 10H18Z"/><path fill="#e24a42" d="M0 18h28v9H0z"/></svg>Vertrag März.pdf <small>Dokumente</small></li>
+          <li><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path fill="#4aa3cf" d="M2 0h8l3 3h13a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Z"/><path fill="#74c3ea" d="M0 7h28v15a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2Z"/></svg>Umbau Büro <small>Schreibtisch</small></li>
+          <li><svg width="28" height="34" viewBox="0 0 28 34" aria-hidden="true"><rect x="5" width="23" height="28" rx="3" fill="#bdb6a8"/><rect y="5" width="23" height="29" rx="3" fill="#fbf8f2"/></svg>3 Dateien <small>Angebot.docx, Plan.png, Preise.xlsx</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="welle" viewBox="0 0 1440 250" preserveAspectRatio="none" aria-hidden="true" style="background:var(--t4)"><path fill="#163d45" d="M0 128C420-18 940 206 1440 64V250H0Z"/><path fill="#113139" d="M0 206C480 92 880 262 1440 148V250H0Z"/></svg>
+
+<section class="s5 schutz">
+  <div class="innen">
+    <div class="paar">
+      <div>
+        <h2>Nur du öffnest den Verlauf</h2>
+        <p>Nach jedem Start gibst du ihn einmal frei: mit einem Sicherheitsschlüssel wie dem YubiKey oder mit Touch ID.</p>
+      </div>
+      <div>
+        <button class="key" id="key" type="button" aria-label="Goldenen Kontakt berühren">
+          <svg viewBox="0 0 400 210" width="100%" aria-hidden="true">
+            <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdc8d"/><stop offset=".5" stop-color="#eebb58"/><stop offset="1" stop-color="#c08733"/></linearGradient><linearGradient id="k" x2="0" y2="1"><stop stop-color="#3a3a3a"/><stop offset="1" stop-color="#151515"/></linearGradient><linearGradient id="m" x2="0" y2="1"><stop stop-color="#e4e4e4"/><stop offset="1" stop-color="#8d8d8d"/></linearGradient></defs>
+            <rect x="304" y="70" width="76" height="70" rx="9" fill="url(#m)"/>
+            <rect x="14" y="34" width="298" height="142" rx="44" fill="url(#k)" stroke="#565656" stroke-width="1.5"/>
+            <circle cx="60" cy="105" r="17" fill="#113139"/>
+            <circle class="ring" cx="165" cy="105" r="46" fill="none" stroke="#eebb58" stroke-width="4"/>
+            <circle class="kontakt" cx="165" cy="105" r="42" fill="url(#g)"/>
+          </svg>
+        </button>
+        <div class="lage" aria-live="polite"><svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path id="buegel" fill="none" stroke="currentColor" stroke-width="2.4" d="M4.5 10V6a4.5 4.5 0 0 1 9 0v4"/><rect y="9.500" width="18" height="12.500" rx="3" fill="currentColor"/></svg><b id="lage">Verlauf gesperrt</b> <span id="tipp">Berühr den goldenen Kontakt</span></div>
+      </div>
+    </div>
+    <dl class="angaben">
+      <div><dt>Verschlüsselt mit AES-256</dt><dd>Einträge und Bilder liegen nie im Klartext auf der Festplatte.</dd></div>
+      <div><dt>Bleibt auf deinem Mac</dt><dd>Kein Konto, keine Cloud. Die App baut keine Internetverbindung auf.</dd></div>
+      <div><dt>Sperrt sich von selbst</dt><dd>Nach 15 Minuten, 1, 4 oder 8 Stunden. Was du danach kopierst, wird trotzdem gesichert.</dd></div>
+      <div><dt>Passt bei Vertraulichem auf</dt><dd>API-Schlüssel, IBANs und Kreditkarten zeigt die App gekürzt und löscht sie nach 24 Stunden. Vertrauliches aus Passwortmanagern speichert sie gar nicht.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<svg class="welle" viewBox="0 0 1440 250" preserveAspectRatio="none" aria-hidden="true" style="background:var(--t5)"><path fill="#0c242b" d="M0 84C440 212 900-22 1440 112V250H0Z"/><path fill="#081a20" d="M0 178C420 268 960 82 1440 196V250H0Z"/></svg>
+
+<section class="s6 fragen">
+  <div class="innen">
+    <h2>Gut zu wissen</h2>
+    <details><summary>Brauche ich einen YubiKey?</summary><p>Nein. Du kannst auch Touch ID nehmen. Es funktionieren Sicherheitsschlüssel mit FIDO2 und der Funktion hmac-secret, etwa der Security Key oder YubiKey 5.</p></details>
+    <details><summary>Was passiert, wenn ich den Schlüssel verliere?</summary><p>Beim Einrichten bekommst du einen Wiederherstellungscode, der den Verlauf öffnet. Bewahr ihn getrennt vom Mac auf: Ohne Schlüssel und ohne Code kommt niemand mehr an den Verlauf.</p></details>
+    <details><summary>Geht das auch ohne Notch?</summary><p>Ja. Auf Macs und Bildschirmen ohne Notch klappt der Verlauf oben in der Mitte auf.</p></details>
+    <details><summary>Wie viel merkt sich die App?</summary><p>Die letzten 500 Einträge, auf Wunsch bis zu 1.500. Favoriten bleiben zusätzlich, bis du sie löschst.</p></details>
+    <details><summary>Speichert sie auch Passwörter?</summary><p>Was ein Passwortmanager als vertraulich markiert, nicht. Ein von Hand kopiertes Passwort erkennt die App nicht. Du kannst es selbst als vertraulich markieren, dann wird es nach 24 Stunden gelöscht.</p></details>
+  </div>
+</section>
+
+<section class="s6 kontakt-teil" id="kontakt">
+  <div class="innen">
+    <h2>Schreib mir</h2>
+    <p>Etwas klappt nicht, dir fehlt etwas oder du hast eine Frage? Ich lese jede Nachricht.</p>
+    <form id="formular" novalidate>
+      <fieldset><legend class="weg">Worum geht es?</legend>
+        <label><input type="radio" name="art" value="Frage" checked><span>Frage</span></label>
+        <label><input type="radio" name="art" value="Fehler"><span>Fehler</span></label>
+        <label><input type="radio" name="art" value="Wunsch"><span>Wunsch</span></label>
+      </fieldset>
+      <div class="feld breit"><label for="f-nachricht" id="nachricht-text">Deine Frage</label><textarea id="f-nachricht" name="nachricht" required maxlength="4000" aria-describedby="meldung"></textarea></div>
+      <div class="feld"><label for="f-name">Name <small>(freiwillig)</small></label><input id="f-name" name="name" autocomplete="name" maxlength="100"></div>
+      <div class="feld"><label for="f-mail">E-Mail <small>(für eine Antwort)</small></label><input id="f-mail" name="mail" type="email" autocomplete="email" maxlength="200" aria-describedby="meldung"></div>
+      <div class="feld breit" id="system" hidden><label for="f-system">macOS-Version und Mac <small>(freiwillig)</small></label><input id="f-system" name="system" placeholder="z. B. macOS 26.2, MacBook Air M3" maxlength="200"></div>
+      <div class="weg" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="abschluss"><button class="knopf hell" id="senden">Nachricht senden</button><p>Ich nutze deine Angaben nur, um dir zu antworten und die App zu verbessern. <button class="textlink" type="button" data-seite="datenschutz.html">Datenschutz</button></p></div>
+      <p class="meldung" id="meldung" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="s6 ende">
+  <div class="innen">
+    <img src="app_symbol.webp" width="148" height="148" alt="App-Symbol von NotchAblage" loading="lazy">
+    <h2>Hol dir deinen Verlauf</h2>
+    <a class="knopf hell" href="https://github.com/rmdroid/notchablage/releases/latest/download/NotchAblage.dmg">Kostenlos laden</a>
+    <span class="klein">Version 1.4.1, 5 MB, von Apple notarisiert</span>
+  </div>
+</section>
+</main>
+
+<footer class="s6">
+  <div class="innen apps">
+    <h2>Weitere Apps von Robert Meyer</h2>
+    <ul>
+      <li><a href="https://ki-anonymisierer.de">KI-Anonymisierer</a><span>Sensible Texte und Bilder auf dem Mac anonymisieren, bevor sie zur KI gehen</span></li>
+      <li><a href="https://anonymisierer-tools.de">Anonymisierer für Organisationen</a><span>Eigener Server im eigenen Netz und Anonymisierung in Excel</span></li>
+      <li><a href="https://sounds-human.de">Sounds Human</a><span>Prüft Texte auf dem Mac auf KI-Stil, Tonfall und Fehler</span></li>
+      <li><a href="https://verstehen-app.de">Verstehen</a><span>Private KI-Lernapp für iPhone und iPad, mit eigenen PDFs</span></li>
+      <li><a href="https://strata-app.de">Strata</a><span>Apple-Health-Daten als CSV, JSON oder Markdown exportieren</span></li>
+    </ul>
+  </div>
+  <div class="innen unten">
+    <span>© Robert Meyer 2026</span>
+    <nav aria-label="Fußzeile">
+      <a href="#kontakt">Kontakt</a>
+      <a href="impressum.html" data-seite="impressum.html">Impressum</a>
+      <a href="datenschutz.html" data-seite="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="fenster" aria-label="Impressum">
+  <div class="kopfzeile"><button class="schliessen" id="fensterzu" type="button" aria-label="Schließen"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button></div>
+  <iframe id="rahmen" title="Impressum"></iframe>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id)
+const notch = $('notch'), zu = $('zu'), zutext = $('zutext'), suche = $('suche')
+const stern = g => `<svg width="${g}" height="${g}" viewBox="0 0 20 20" aria-hidden="true"><path fill="${g < 16 ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="m10 1.800 2.500 5.200 5.700.8-4.100 4 1 5.700L10 14.800l-5.100 2.700 1-5.700-4.100-4 5.700-.8Z"/></svg>`
+let eintraege = [
+  { text: 'Rechnung 2026-118', rest: '', zeit: 'jetzt', favorit: true, worte: 'rechnung' },
+  { text: 'Vertrag März.pdf', rest: 'Dokumente', zeit: '4 Min.', favorit: false, worte: 'pdf datei' },
+  { text: 'https://example.com/angebot', rest: '', zeit: '25 Min.', favorit: false, worte: 'link' },
+  { text: 'Musterstraße 12, 12345 Musterstadt', rest: '', zeit: '2 Std.', favorit: false, worte: 'adresse' }
+]
+let uhr
+let wartet = false
+
+function zeichnen() {
+  const s = suche.value.trim().toLowerCase()
+  const liste = eintraege.map((e, i) => ({ ...e, i })).filter(e => `${e.text} ${e.rest} ${e.worte}`.toLowerCase().includes(s))
+  const favoriten = eintraege.map((e, i) => ({ ...e, i })).filter(e => e.favorit)
+  $('chips').innerHTML = favoriten.length
+    ? favoriten.map(e => `<button class="chip" type="button" data-wahl="${e.i}">${stern(13)}${e.text.length > 22 ? e.text.slice(0, 21) + '…' : e.text}</button>`).join('')
+    : '<span class="leerchip">Deine Favoriten erscheinen hier</span>'
+  $('zeilen').innerHTML = liste.length
+    ? liste.map((e, n) => `<li class="zeile${n ? '' : ' erste'}"><button class="stern" type="button" data-stern="${e.i}" aria-pressed="${e.favorit}" aria-label="${e.text} als Favorit">${stern(17)}</button><button class="wahl" type="button" data-wahl="${e.i}"><b>${e.text}</b><small>${e.rest}</small><time>${e.zeit}</time></button></li>`).join('')
+    : '<li class="nichts">Nichts gefunden</li>'
+}
+
+function stellen(offen) {
+  clearTimeout(uhr)
+  notch.classList.toggle('offen', offen)
+  zu.setAttribute('aria-expanded', offen)
+  if (offen) zutext.textContent = 'NotchAblage'
+}
+
+function waehlen(i) {
+  const e = { ...eintraege[i], zeit: 'jetzt' }
+  eintraege = [e, ...eintraege.filter((_, n) => n !== i)]
+  wartet = true
+  stellen(false)
+  zutext.textContent = 'Kopiert'
+  uhr = setTimeout(() => {
+    wartet = false
+    suche.value = ''
+    zeichnen()
+    if (scrollY < 60) stellen(true)
+    else zutext.textContent = 'NotchAblage'
+  }, 1500)
+}
+
+notch.addEventListener('click', ev => {
+  const s = ev.target.closest('[data-stern]'), w = ev.target.closest('[data-wahl]')
+  if (s) {
+    const i = Number(s.dataset.stern)
+    eintraege = eintraege.map((e, n) => n === i ? { ...e, favorit: !e.favorit } : e)
+    zeichnen()
+    document.querySelector(`[data-stern="${i}"]`)?.focus({ preventScroll: true })
+  } else if (w) waehlen(Number(w.dataset.wahl))
+})
+zu.addEventListener('click', () => { wartet = false; stellen(true) })
+suche.addEventListener('input', zeichnen)
+document.addEventListener('pointerdown', ev => { if (scrollY > 60 && !notch.contains(ev.target)) stellen(false) })
+
+let vorher = scrollY
+addEventListener('scroll', () => {
+  const jetzt = scrollY
+  if (vorher <= 60 && jetzt > 60) { wartet = false; stellen(false); zutext.textContent = 'NotchAblage' }
+  if (vorher > 60 && jetzt <= 60 && !wartet) stellen(true)
+  vorher = jetzt
+}, { passive: true })
+
+const kappe = ev => document.querySelector(`[data-taste="${ev.code === 'KeyV' ? 'KeyV' : ev.key}"]`)
+addEventListener('keydown', ev => {
+  if (ev.key === 'Escape') stellen(false)
+  if (document.activeElement !== suche || ev.ctrlKey) kappe(ev)?.classList.add('unten')
+  if (ev.ctrlKey && ev.altKey && ev.code === 'KeyV') { ev.preventDefault(); stellen(!notch.classList.contains('offen')) }
+})
+addEventListener('keyup', ev => kappe(ev)?.classList.remove('unten'))
+addEventListener('blur', () => document.querySelectorAll('.kappe').forEach(k => k.classList.remove('unten')))
+
+let frei = false
+$('key').addEventListener('click', () => {
+  frei = !frei
+  $('key').classList.remove('an')
+  void $('key').offsetWidth
+  $('key').classList.add('an')
+  $('lage').textContent = frei ? 'Verlauf offen' : 'Verlauf gesperrt'
+  $('tipp').textContent = frei ? 'Noch einmal berühren sperrt' : 'Berühr den goldenen Kontakt'
+  $('buegel').setAttribute('d', frei ? 'M4.500 10V5a4.500 4.500 0 0 1 8.600-1.800' : 'M4.500 10V6a4.500 4.500 0 0 1 9 0v4')
+})
+
+const fenster = $('fenster'), rahmen = $('rahmen')
+document.addEventListener('click', ev => {
+  const l = ev.target.closest('[data-seite]')
+  if (!l || ev.metaKey || ev.ctrlKey || !fenster.showModal) return
+  ev.preventDefault()
+  const name = l.dataset.seite === 'impressum.html' ? 'Impressum' : 'Datenschutz'
+  fenster.setAttribute('aria-label', name)
+  rahmen.title = name
+  rahmen.src = l.dataset.seite
+  fenster.showModal()
+})
+$('fensterzu').addEventListener('click', () => fenster.close())
+fenster.addEventListener('click', ev => { if (ev.target === fenster) fenster.close() })
+
+const formular = $('formular'), meldung = $('meldung'), senden = $('senden')
+const WEBHOOK = 'https://n8n.top-beraternetzwerk.de/webhook/teamschat'
+const fragen = { Frage: 'Deine Frage', Fehler: 'Was ist passiert?', Wunsch: 'Was wünschst du dir?' }
+formular.addEventListener('change', ev => {
+  if (ev.target.name !== 'art') return
+  $('nachricht-text').textContent = fragen[ev.target.value]
+  $('system').hidden = ev.target.value !== 'Fehler'
+})
+function melden(text, schlecht, feld) {
+  meldung.textContent = text
+  meldung.classList.toggle('schlecht', schlecht)
+  for (const f of [formular.nachricht, formular.mail]) f.setAttribute('aria-invalid', f === feld)
+  feld?.focus()
+}
+formular.addEventListener('submit', async ev => {
+  ev.preventDefault()
+  const d = Object.fromEntries(new FormData(formular))
+  if (d.website) return
+  if (!d.nachricht.trim()) return melden('Bitte schreib noch eine Nachricht.', true, formular.nachricht)
+  if (!formular.mail.checkValidity()) return melden('Die E-Mail-Adresse stimmt so nicht.', true, formular.mail)
+  senden.disabled = true
+  melden('Wird gesendet …', false)
+  const zeilen = [`NOTCHABLAGE: ${d.art}`, '', d.nachricht.trim(), '', `Name: ${d.name || '-'}`, `E-Mail: ${d.mail || '-'}`]
+  if (d.art === 'Fehler') zeilen.push(`System: ${d.system || '-'}`)
+  zeilen.push(`Seite: ${location.protocol === 'file:' ? 'lokale Vorschau' : location.href}`, `Zeit: ${new Date().toLocaleString('de-DE')}`)
+  try {
+    const antwort = await fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user: d.name || 'NotchAblage Website', message: zeilen.join('\n') }) })
+    if (!antwort.ok) throw new Error()
+    formular.reset()
+    $('nachricht-text').textContent = fragen.Frage
+    $('system').hidden = true
+    melden(d.mail ? 'Danke, deine Nachricht ist da. Ich melde mich.' : 'Danke, deine Nachricht ist da.', false)
+  } catch {
+    melden('Das Senden hat nicht geklappt. Schreib mir bitte an rm@kostenmanager.net.', true)
+  }
+  senden.disabled = false
+})
+
+zeichnen()
+if (scrollY <= 60) setTimeout(() => { if (scrollY <= 60) stellen(true) }, 350)
+</script>
+</body>
+</html>

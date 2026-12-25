@@ -1,0 +1,24 @@
+# NotchAblage
+
+> NotchAblage merkt sich Texte, Links, Bilder und Dateien, die du kopierst. Verschlüsselt auf deinem Mac, Freigabe mit YubiKey oder Touch ID. Kostenlos.
+
+- Kostenlose Mac-App von Robert Meyer, Version 1.4.1
+- Voraussetzung: macOS 26 oder neuer, Mac mit Apple-Chip
+- Öffnen: Maus an die Notch oder frei wählbares Tastenkürzel
+- Speichert Texte, Links, Bilder und Verweise auf Dateien, verschlüsselt mit AES-256
+- Freigabe mit FIDO2-Sicherheitsschlüssel (hmac-secret) oder Touch ID
+- Texterkennung in Bildern und Titel mit Apple Intelligence laufen auf dem Mac und sind abschaltbar
+- Die App baut selbst keine Internetverbindung auf
+
+## Fragen
+
+- **Brauche ich einen YubiKey?** Nein. Du kannst auch Touch ID nehmen. Es funktionieren Sicherheitsschlüssel mit FIDO2 und der Funktion hmac-secret, etwa der Security Key oder YubiKey 5.
+- **Was passiert, wenn ich den Schlüssel verliere?** Beim Einrichten bekommst du einen Wiederherstellungscode, der den Verlauf öffnet. Bewahr ihn getrennt vom Mac auf: Ohne Schlüssel und ohne Code kommt niemand mehr an den Verlauf.
+- **Geht das auch ohne Notch?** Ja. Auf Macs und Bildschirmen ohne Notch klappt der Verlauf oben in der Mitte auf.
+- **Wie viel merkt sich die App?** Die letzten 500 Einträge, auf Wunsch bis zu 1.500. Favoriten bleiben zusätzlich, bis du sie löschst.
+- **Speichert sie auch Passwörter?** Was ein Passwortmanager als vertraulich markiert, nicht. Ein von Hand kopiertes Passwort erkennt die App nicht. Du kannst es selbst als vertraulich markieren, dann wird es nach 24 Stunden gelöscht.
+
+## Links
+
+- [Website](https://notchablage.de/)
+- [Download](https://github.com/rmdroid/notchablage/releases/latest)

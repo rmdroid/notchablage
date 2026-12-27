@@ -170,6 +170,12 @@ fieldset input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2
 .meldung{grid-column:1/-1;min-height:1.6em;font-weight:600}
 .meldung.schlecht{color:#ffb0a4}
 .textlink{padding:0;text-decoration:underline;text-underline-offset:3px}
+.einwilligung{position:fixed;z-index:25;right:16px;bottom:16px;width:min(390px,100vw - 32px);padding:20px 22px 22px;border-radius:24px;background:var(--t6);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 60px rgba(4,14,18,.5)}
+.einwilligung h2{font-size:20px;letter-spacing:-.015em;margin-bottom:6px}
+.einwilligung p{font-size:15.5px;line-height:1.5;color:#dbe7e7}
+.einwilligung div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.einwilligung .knopf{flex:1 1 132px;min-height:46px;padding:0 8px;font-size:15.5px;white-space:nowrap}
+@media (min-width:1000px){.einwilligung{right:12px;width:238px;padding:18px}.einwilligung .knopf{flex-basis:100%}}
 dialog{width:min(720px,100vw - 28px);height:min(760px,100dvh - 60px);margin:auto;padding:0;border:0;border-radius:28px;background:var(--t5);color:#fff;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(4,14,18,.72)}
 dialog[open]{display:flex;flex-direction:column}
@@ -400,9 +406,16 @@ details p{padding-right:0}
       <a href="#kontakt">Kontakt</a>
       <a href="impressum.html" data-seite="impressum.html">Impressum</a>
       <a href="datenschutz.html" data-seite="datenschutz.html">Datenschutz</a>
+      <button class="textlink" type="button" id="statistikwahl">Statistik-Einstellungen</button>
     </nav>
   </div>
 </footer>
+
+<aside class="einwilligung" id="einwilligung" aria-labelledby="einwilligungtitel" hidden>
+  <h2 id="einwilligungtitel">Darf ich mitzählen?</h2>
+  <p>Mit deiner Erlaubnis zähle ich Besuche auf meinem eigenen Server, ohne Cookies. Mehr dazu unter <button class="textlink" type="button" data-seite="datenschutz.html">Datenschutz</button>.</p>
+  <div><button class="knopf hell" type="button" data-statistik="ja">Statistik erlauben</button><button class="knopf hell" type="button" data-statistik="nein">Nur notwendig</button></div>
+</aside>
 
 <dialog id="fenster" aria-label="Impressum">
   <div class="kopfzeile"><button class="schliessen" id="fensterzu" type="button" aria-label="Schließen"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button></div>
@@ -584,6 +597,33 @@ formular.addEventListener('submit', async ev => {
 
 zeichnen()
 if (scrollY <= 60) setTimeout(() => { if (scrollY <= 60) stellen(true) }, 350)
+
+const einwilligung = $('einwilligung'), WAHL = 'notchablage-statistik'
+let gewaehlt = null, geladen = false
+try { gewaehlt = localStorage.getItem(WAHL) } catch {}
+function zaehlen() {
+  if (geladen) return
+  geladen = true
+  const s = document.createElement('script')
+  s.src = 'https://analyse.ki-notch.de/api/script.js'
+  s.dataset.siteId = '8a2342f5163e'
+  s.defer = true
+  document.head.append(s)
+}
+einwilligung.addEventListener('click', ev => {
+  const wahl = ev.target.closest('[data-statistik]')?.dataset.statistik
+  if (!wahl) return
+  try { localStorage.setItem(WAHL, wahl) } catch {}
+  einwilligung.hidden = true
+  if (wahl === 'ja') zaehlen()
+  else if (geladen) location.reload()
+})
+$('statistikwahl').addEventListener('click', () => {
+  einwilligung.hidden = false
+  einwilligung.querySelector('[data-statistik]').focus()
+})
+if (gewaehlt === 'ja') zaehlen()
+else if (gewaehlt !== 'nein') einwilligung.hidden = false
 </script>
 </body>
 </html>
